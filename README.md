@@ -83,3 +83,4 @@ On a hosting service that builds Next.js for you, set the same two variables in 
 ## Licence
 
 No licence has been chosen yet, so by default all rights are reserved.
+
