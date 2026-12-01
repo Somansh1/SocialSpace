@@ -6,6 +6,9 @@
 
 - [Open a room](https://socialspace.somansh.in/): type your name and your friend's, or share an invite link
 - [Free video call with no sign-up](https://socialspace.somansh.in/free-video-call-no-signup): how the invite link and the peer-to-peer call work
+- [Draw together online](https://socialspace.somansh.in/draw-together-online): the shared drawing sheet, with a call alongside
+- [Long-distance date ideas](https://socialspace.somansh.in/long-distance-date-ideas): things to do together on a video call
+- [SocialSpace vs the alternatives](https://socialspace.somansh.in/alternatives): Teleparty, Watch2Gether, Discord, whiteboards, and when to use them instead
 
 ## Details
 
