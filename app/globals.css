@@ -112,6 +112,25 @@
   .kt-eyebrow {
     @apply text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground;
   }
+  /* long-form text on the guide pages */
+  .kt-article {
+    @apply space-y-5 text-[17px] leading-relaxed text-ink;
+  }
+  .kt-article h2 {
+    @apply !mt-12 font-display text-[28px] font-semibold leading-tight tracking-tight sm:text-[32px];
+  }
+  .kt-article ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .kt-article ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .kt-article a {
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:text-you-ink;
+  }
+  .kt-article strong {
+    @apply font-semibold;
+  }
   /* dotted drawing paper */
   .kt-dots {
     background-color: #fffdf7;

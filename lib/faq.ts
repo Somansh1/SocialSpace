@@ -22,3 +22,10 @@ export const faq = [
     a: "The relay runs on free hosting that sleeps when nobody is using it. The first connection can take up to a minute while it wakes up.",
   },
 ]
+
+// FAQPage structured data, rendered only where the FAQ is shown.
+export const faqJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+}).replace(/</g, "\\u003c")

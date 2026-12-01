@@ -4,7 +4,6 @@ import { Fraunces, DM_Sans } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "@/components/ui/toaster"
 import { PWAInstaller } from "@/components/pwa-installer"
-import { faq } from "@/lib/faq"
 
 // Fraunces carries the headings and both people's names (italic); DM Sans is for everything you read or press.
 const display = Fraunces({
@@ -71,11 +70,6 @@ const jsonLd = {
       name: "Somansh Goel",
       url: "https://www.somansh.in/",
       sameAs: ["https://github.com/Somansh1"],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://socialspace.somansh.in/#faq",
-      mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     },
   ],
 }

@@ -5,7 +5,8 @@ import { Link2, Shuffle, Check } from "lucide-react"
 import { Mark, TableScene } from "@/components/art"
 import { play } from "@/lib/sounds"
 import { buildInviteUrl, generateId, normalizeId, readInvite } from "@/lib/ids"
-import { faq } from "@/lib/faq"
+import { faq, faqJsonLd } from "@/lib/faq"
+import { pages } from "@/lib/pages"
 
 export function EntryScreen({ onJoin }: { onJoin: (me: string, friend: string) => void }) {
   const [me, setMe] = useState("")
@@ -181,6 +182,7 @@ export function EntryScreen({ onJoin }: { onJoin: (me: string, friend: string) =
         ))}
       </ul>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <h2 className="mt-16 font-display text-[28px] font-semibold tracking-tight sm:text-[34px]">Questions</h2>
       <div className="mt-6 max-w-3xl space-y-3">
         {faq.map(({ q, a }) => (
@@ -195,6 +197,14 @@ export function EntryScreen({ onJoin }: { onJoin: (me: string, friend: string) =
           </details>
         ))}
       </div>
+
+      <nav aria-label="Guides" className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-mute">
+        {pages.map((p) => (
+          <a key={p.href} href={p.href} className="underline underline-offset-4 hover:text-ink">
+            {p.title}
+          </a>
+        ))}
+      </nav>
     </section>
     </>
   )
