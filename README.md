@@ -81,4 +81,4 @@ On a hosting service that builds Next.js for you, set the same two variables in 
 - Drawing strokes and chat are not stored anywhere; they exist only while both people are connected.
 
 ## Licence
-Until one is added, the default is that all rights are reserved.
+Until one is added, the default is that all rights are reserved
