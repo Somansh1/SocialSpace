@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { Loader2, Languages, Send, Volume2, VolumeX, X } from "lucide-react"
 import { useWebSocket } from "@/components/websocket-provider"
 import { useCall } from "@/components/call-provider"
+import { play } from "@/lib/sounds"
 import { FreeTranslationService, getLanguageName, getOfflineTranslation } from "@/lib/translation"
 
 type Kind = "text" | "voice" | "translation"
@@ -70,6 +71,9 @@ export function ChatPanel({
   const { translationService } = useCall()
 
   useEffect(() => {
+    if (notice) play("error")
+  }, [notice])
+  useEffect(() => {
     translator.current = new FreeTranslationService()
   }, [])
 
@@ -81,6 +85,7 @@ export function ChatPanel({
         ...prev,
         { id: `${Date.now()}${Math.random()}`, sender: data.senderId, timestamp: new Date(), isOwn: false, ...parsed },
       ])
+      play("received")
       if (!openRef.current) setUnread((n) => n + 1)
       if (readAloudRef.current && typeof window !== "undefined" && window.speechSynthesis) {
         const u = new SpeechSynthesisUtterance(parsed.text)
@@ -109,6 +114,7 @@ export function ChatPanel({
     setNotice("")
     setMessages((prev) => [...prev, { id: `${Date.now()}${Math.random()}`, text, sender: me, timestamp: new Date(), isOwn: true, kind: "text" }])
     sendMessage({ type: "chat-message", message: text, targetId: friend, senderId: me })
+    play("sent")
     setDraft("")
   }
 
@@ -144,7 +150,7 @@ export function ChatPanel({
           {readAloud ? <Volume2 className="h-4 w-4" aria-hidden /> : <VolumeX className="h-4 w-4" aria-hidden />}
           Read aloud: {readAloud ? "on" : "off"}
         </button>
-        <button onClick={onClose} className="kt-btn kt-btn-sm min-w-[44px] px-2" aria-label="Close chat">
+        <button onClick={onClose} data-sound="close" className="kt-btn kt-btn-sm min-w-[44px] px-2" aria-label="Close chat">
           <X className="h-4 w-4" aria-hidden />
         </button>
       </header>
@@ -210,7 +216,7 @@ export function ChatPanel({
             autoComplete="off"
             className="kt-field flex-1"
           />
-          <button type="submit" disabled={!draft.trim()} className="kt-btn kt-btn-primary">
+          <button type="submit" disabled={!draft.trim()} data-sound="none" className="kt-btn kt-btn-primary">
             <Send className="h-4 w-4" aria-hidden />
             Send
           </button>

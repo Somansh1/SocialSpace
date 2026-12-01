@@ -1,0 +1,15 @@
+# SocialSpace
+
+> Free, no-signup browser room for two people: peer-to-peer voice and video call, chat, a shared drawing sheet, and watch-together.
+
+## Pages
+
+- [Open a room](https://socialspace.somansh.in/): type your name and your friend's, or share an invite link
+- [Free video call with no sign-up](https://socialspace.somansh.in/free-video-call-no-signup): how the invite link and the peer-to-peer call work
+
+## Details
+
+- No accounts. Calls go browser-to-browser over WebRTC; the relay only forwards messages between the two names and stores nothing.
+- Watch together: direct .mp4, .webm and .ogg files stay in sync. YouTube, Twitch, Vimeo and Dailymotion links open for both people, but each controls their own player.
+- Limits: no TURN server, so some strict networks block calls; the free relay can take up to a minute to wake up.
+- Made by Somansh Goel: https://www.somansh.in/
